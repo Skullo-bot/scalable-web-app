@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scalable Web App</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        button { padding: 10px 20px; font-size: 16px; }
+        #output { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Selamat datang di Web App Scalable</h1>
+    <p>Tekan tombol di bawah untuk mengambil data dari backend:</p>
+    <button onclick="fetchData()">Ambil Data</button>
+    <div id="output"></div>
+
+    <script>
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/data'); // URL backend
+                const data = await response.json();
+                document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('output').innerText = 'Error: ' + error;
+            }
+        }
+    </script>
+</body>
+</html>
